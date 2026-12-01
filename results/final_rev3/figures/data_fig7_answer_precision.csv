@@ -1,0 +1,12 @@
+config,n,answered,precision_when_answered,exact
+population_wikidata,2614,80.4,67.6,54.4
+geoparser_irchel,2614,23.5,28.3,6.7
+retrieve_rerank,2614,97.9,22.4,21.9
+refined,2614,93.3,58.3,54.4
+blink,2614,98.0,55.0,53.9
+dense_retrieval,2614,100.0,12.1,12.1
+gemma4,2614,95.1,58.1,55.2
+qwen3_vl,2614,95.3,68.6,65.3
+qwen3_vl_32b,2614,98.4,61.9,60.9
+grounded_gemma,2614,66.0,50.0,33.0
+grounded_gemma_linking,2614,87.7,70.1,61.5
