@@ -11,6 +11,8 @@ python scripts/check_revisions.py --replay   # also resolves the first LLM-only 
 python scripts/posthoc_report.py --split test   # first runs against the reported runs
 ```
 
+In this file, 'reported runs' means the audit runs at 0389a2d. The runs reported in the thesis are the final run at 13187fe (results/final_rev3).
+
 ## Which run was made at which revision
 
 | Revision | Configurations | Records |
@@ -24,6 +26,7 @@ python scripts/posthoc_report.py --split test   # first runs against the reporte
 | `4a96b21` | `gemma4`, `qwen3_vl`, runs before the audit (corrected resolver) | 3,349 each |
 | `3bff62c`, `34d0b50` | `gemma4`, first run (329 and 3,020 records) | 3,349 |
 | `34d0b50` | `qwen3_vl`, first run | 3,349 |
+| `13187fe` | `refined`, `blink`, `retrieve_rerank`, `dense_retrieval`, `grounded_gemma`, `grounded_gemma_linking`, `gemma4`, `qwen3_vl`, `qwen3_vl_32b` (final run of revision 3, `results/final_rev3/`) | 3,349 each |
 
 No record is marked `+dirty`, and each file has one `config_hash`. The first
 runs of the two LLM-only configurations are in `results/posthoc/original/`,
@@ -126,8 +129,8 @@ answers are scored at country level, as the configuration says.
 ## Revision 3 (code changed on 26 November, run on the development split 26-27 November)
 
 A review of the code and the stored test predictions found four more faults.
-The code is changed on top of the audit (`0389a2d`); nothing has been run with
-it yet. The plan is the same as before: develop on the development split, fix
+The code is changed on top of the audit (`0389a2d`); it was run in the final
+run at `13187fe` on 27–28 November. The plan is the same as before: develop on the development split, fix
 the code, run once on the test split, and report the runs before and after.
 Like the audit, this comes after test scores had been seen.
 
@@ -642,7 +645,9 @@ lookup that finds nothing is visible there as `not_found`.
 
 ## The result tables
 
-The tables in `results/summary/` and `results/posthoc/` name the revision they
+The tables in `results/summary/` and `results/posthoc/` are those of the
+earlier runs, up to the audit; the reported tables are in `results/final_rev3/`
+and `results/out_eoi/`. They name the revision they
 were written at and the version of `configs/comparisons.yaml` in their last two
 columns. The list of planned comparisons is unchanged; all of them were computed again
 with the runs made after the audit.

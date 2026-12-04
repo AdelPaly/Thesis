@@ -110,6 +110,8 @@ reported runs, and the runs before the audit are in
 `results/posthoc/before_audit/`. `../results/REVISIONS.md` gives the account
 of both.
 
+In this file, 'reported runs' means the audit runs at 0389a2d. The runs reported in the thesis are the final run at 13187fe (results/final_rev3).
+
 ```bash
 python scripts/posthoc_report.py --split test
 python -m pytest tests/test_resolver.py      # the resolver's unit tests, no network
@@ -134,6 +136,8 @@ error-layer, table, statistics, bootstrap, bin and grounding tables as CSV,
 with `n_boot` and `seed` (10,000 replicates, seed 20260917 unless `--boot` /
 `--seed` say otherwise). The tables for the test split are committed in
 `../results/summary/`.
+
+The tables reported in the thesis are results/final_rev3 (exact match, the main measure) and results/out_eoi (exact or inside; there the column named `exact` holds exact or inside); the figures are results/out_exact_main/figures, drawn by scripts/plot_exact_main.py. Other folders in results/ hold earlier runs, kept for provenance.
 
 Every table ends in two columns from `provenance.py`, the same on every row:
 `eval_code_rev`, the git revision the table was written at (`+dirty` if

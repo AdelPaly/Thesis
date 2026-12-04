@@ -23,8 +23,8 @@ python install.py
 That one command creates `.venv` with the three packages scoring needs, then
 re-computes the result tables from the predictions in the repository and
 compares them with the tables in `results/summary/`. It takes a few minutes
-and needs no key and no model. When it prints `PASS`, the reported numbers
-reproduce on your machine.
+and needs no key and no model. When it prints `PASS`, the tables in
+`results/summary/`, which are from the earlier runs, reproduce on your machine.
 
 To run the methods themselves:
 
@@ -47,6 +47,9 @@ python scripts/score.py --split test --by condition
 python scripts/check_rescore.py                             # do the tables in results/summary/ reproduce?
 ```
 
+`check_rescore.py` checks the earlier tables in `results/summary`, not the
+tables reported in the thesis.
+
 Running a method (after `python install.py --run`):
 
 ```bash
@@ -64,18 +67,24 @@ python scripts/score.py --split test --by condition         # report once
 python scripts/analyse.py all --split test --out results/summary
 ```
 
+The last command writes the earlier tables in `results/summary`, not the
+tables reported in the thesis.
+
 The runner only writes predictions (`results/predictions/`, one JSON line per
 post). Scoring and analysis read those files and need no model, key or
 network, so a metric can be changed without running anything again.
 
-The predictions behind the reported results are committed, all 11
-configurations over all 3,349 posts, with the summary tables
-(`results/summary/`) and the Wikidata containment lookup
+The predictions behind the reported results are committed, all 12
+configurations over all 3,349 posts (nine in `results/final_rev3/`, and
+`majority_class`, `population_wikidata` and `geoparser_irchel` in
+`results/predictions/`), with the Wikidata containment lookup
 (`results/containment.csv`). The runner resumes from an existing prediction
 file and skips posts already in it, so pass `--out-dir` or `--overwrite` to
 compute something again. A fresh run downloads models, fills a local Wikidata
 cache and takes hours; Wikidata changes, so its answers can differ slightly
 from the committed ones.
+
+The tables reported in the thesis are results/final_rev3 (exact match, the main measure) and results/out_eoi (exact or inside; there the column named `exact` holds exact or inside); the figures are results/out_exact_main/figures, drawn by scripts/plot_exact_main.py. Other folders in results/ hold earlier runs, kept for provenance.
 
 ## Run on your own data
 
@@ -149,7 +158,7 @@ One YAML file in `configs/` per method. Adding a file adds a method.
 | 3 | `dense_retrieval` | dense retrieval over place texts | nothing |
 | 4 | `gemma4` | LLM on the whole text (Gemma 4 12B) | `VSE_API_KEY` |
 | 4 | `qwen3_vl` | the same with a second model (Qwen3-VL 235B-A22B: 235B in total, 22B active) | `VSE_API_KEY` |
-| 4 | `qwen3_vl_32b` | the same family, smaller (Qwen3-VL 32B, dense); revision 3, not yet run | `VSE_API_KEY` |
+| 4 | `qwen3_vl_32b` | the same family, smaller (Qwen3-VL 32B, dense); revision 3, run in the final run at commit `13187fe` | `VSE_API_KEY` |
 | 5 | `grounded_gemma` | LLM choosing among dense candidates | `VSE_API_KEY` |
 | 5 | `grounded_gemma_linking` | LLM choosing among linked candidates | `VSE_API_KEY` |
 
@@ -169,12 +178,12 @@ their results depend on which other prediction files are present.
 
 Keys go in `src/.env` (git-ignored; `src/.env.example` lists them). Only the
 LLM configurations need one: `VSE_API_KEY`, for the university's model gateway
-(litellm.vse.cz), which served Gemma 4 12B and Qwen3-VL 235B for the results.
-Both models have open weights; to run them elsewhere, set `llm.provider` in the
+(litellm.vse.cz), which served Gemma 4 12B, Qwen3-VL 235B and Qwen3-VL 32B for
+the results. All three models have open weights; to run them elsewhere, set `llm.provider` in the
 configuration to `openrouter` or `google` and give that provider's key
 (`OPENROUTER_API_KEY`, `GOOGLE_API_KEY`). That changes the configuration's
 hash, so its results are a new run, not a continuation of the committed one.
-Without a key the four LLM configurations cannot be run; their committed
+Without a key the five LLM configurations cannot be run; their committed
 predictions can still be scored.
 Wikidata is public; set `WDQS_CONTACT` to your email or URL so its operators
 can reach you.
